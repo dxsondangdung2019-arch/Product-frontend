@@ -1,97 +1,59 @@
-# Product Showcase Application
+# Trưng bày sản phẩm — Frontend
 
-A production-style frontend assessment project built with React, Vite, TypeScript, TailwindCSS, React Router, Axios, React Query, Docker, and Mockoon.
+> Lightweight React + Vite storefront demo (TypeScript, Tailwind).
 
-## Features
+## Prerequisites
 
-- Login and logout flow
-- Protected routes
-- Product list and product detail pages
-- Responsive desktop/mobile UI
-- Search by product name
-- Advanced filtering across product fields
-- Loading and error states
-- Reusable component architecture
-- 120 generated products
-- Mockoon-ready API export
+- Node.js 18+ or compatible
+- npm or yarn
+- (Optional) Docker & Docker Compose to run the Mock API via containers
 
-## Folder Structure
-
-```text
-.
-├─ Dockerfile
-├─ docker-compose.yml
-├─ mockoon-data.json
-├─ package.json
-├─ README.md
-├─ DECISION_LOG.md
-├─ scripts/
-└─ src/
-```
-
-## Installation
+## Install
 
 ```bash
 npm install
 ```
 
+## Environment
+
+- Copy `.env` files as needed. The app reads `VITE_API_URL` to target an API.
+- For local dev with built-in fallbacks the app works without a live API.
+
 ## Development
 
-Start the app:
+Start Vite dev server:
 
 ```bash
 npm run dev
 ```
 
-Build for production:
+If you run a mock API (Mockoon or similar) expose it at `http://localhost:3001` and the dev server proxy maps `/api` → `http://localhost:3001` by default.
+
+## Run with Docker Compose (optional)
+
+This repository contains a `docker-compose.yml` that can start the app and a mock API together.
+
+```bash
+docker-compose up --build
+```
+
+## Build & Preview
 
 ```bash
 npm run build
-```
-
-Preview the production build:
-
-```bash
 npm run preview
 ```
 
-## Mockoon
+## Useful scripts
 
-1. Open Mockoon Desktop.
-2. Import `mockoon-data.json`.
-3. Start the environment on port `3001`.
-4. Set `VITE_API_URL=http://localhost:3001` in your environment if needed.
+- `scripts/serve-app-with-proxy.mjs` — helper used for preview/proxying in some setups
+- `scripts/generate-mockoon-data.mjs` — regenerate embedded mock data
 
-### Demo login
+## Notes
 
-- Email: `demo@showcase.app`
-- Password: `password123`
+- Dev fallbacks: when running in `import.meta.env.DEV` without `VITE_API_URL`, the app falls back to the local product catalog and a demo session so you can develop without Mockoon.
+- Cart is a client-side feature persisted in `localStorage` under `app_cart_v1`.
 
-## Docker
+---
 
-Run the app and the mock API together:
-
-```bash
-docker compose up --build
-```
-
-- Frontend: http://localhost:4173
-- Mock API: http://localhost:3001
-
-If you prefer local development without Docker, start Mockoon Desktop with the imported environment first, then run `npm run dev`.
-
-## Architecture Notes
-
-- The app uses React Query for remote state and cached reads.
-- Axios centralizes API access and auth headers.
-- Route protection is handled in a dedicated wrapper component.
-- Product filtering stays client-side for fast interactions and a simpler mock API.
-- Mockoon serves the login and catalog endpoints used by the app.
-
-## Best Practices
-
-- Keep feature logic close to the route that owns it.
-- Extract reusable UI into small, focused components.
-- Keep network code separate from presentation.
-- Use local storage only for the minimal auth session.
-- Prefer deterministic mock data for reproducible assessment reviews.
+If you'd like, I can add a quick `Makefile` or `package.json` scripts to simplify common flows (dev, mock, docker). # Product Showcase Application

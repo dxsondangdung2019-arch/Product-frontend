@@ -13,7 +13,11 @@ export const CartPage = () => {
 
   return (
     <div className="space-y-8">
-      <PageHeader badge="Giỏ hàng" title="Giỏ hàng của bạn" description="Xem và quản lý các mục đã thêm." />
+      <PageHeader
+        badge="Giỏ hàng"
+        title="Giỏ hàng của bạn"
+        description="Xem và quản lý các mục đã thêm."
+      />
 
       <section className="space-y-4">
         {items.length === 0 ? (
@@ -27,14 +31,25 @@ export const CartPage = () => {
           <>
             <div className="grid gap-4">
               {items.map((it) => (
-                <Card key={it.product.id} className="flex items-center justify-between p-4">
+                <Card
+                  key={it.product.id}
+                  className="flex items-center justify-between p-4"
+                >
                   <div>
                     <div className="font-semibold">{it.product.name}</div>
-                    <div className="text-sm text-slate-600">Số lượng: {it.quantity}</div>
-                    <div className="text-sm text-slate-700">{formatCurrency(it.product.price)}</div>
+                    <div className="text-sm text-slate-600">
+                      Số lượng: {it.quantity}
+                    </div>
+                    <div className="text-sm text-slate-700">
+                      {formatCurrency(it.product.price)}
+                    </div>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Button size="sm" variant="secondary" onClick={() => removeFromCart(it.product.id)}>
+                    <Button
+                      size="sm"
+                      variant="secondary"
+                      onClick={() => removeFromCart(it.product.id)}
+                    >
                       Xóa
                     </Button>
                   </div>
@@ -45,11 +60,19 @@ export const CartPage = () => {
             <Card className="p-4">
               <div className="flex items-center justify-between">
                 <div className="text-lg font-semibold">Tổng</div>
-                <div className="text-lg font-semibold">{formatCurrency(total)}</div>
+                <div className="text-lg font-semibold">
+                  {formatCurrency(total)}
+                </div>
               </div>
               <div className="mt-4 flex gap-2">
-                <Button onClick={() => clearCart()} variant="secondary">Xóa giỏ</Button>
-                <Button onClick={() => alert("Mô phỏng thanh toán — chưa triển khai")}>Thanh toán</Button>
+                <Button onClick={() => clearCart()} variant="secondary">
+                  Xóa giỏ
+                </Button>
+                <Button
+                  onClick={() => alert("Mô phỏng thanh toán — chưa triển khai")}
+                >
+                  Thanh toán
+                </Button>
               </div>
             </Card>
           </>

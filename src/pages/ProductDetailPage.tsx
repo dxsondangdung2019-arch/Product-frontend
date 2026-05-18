@@ -146,7 +146,11 @@ export const ProductDetailPage = () => {
   );
 };
 
-const AddToCartButton = ({ product }: { product: typeof import("@/types/product").Product }) => {
+const AddToCartButton = ({
+  product,
+}: {
+  product: typeof import("@/types/product").Product;
+}) => {
   const { addToCart } = useCart();
   const [adding, setAdding] = useState(false);
 
@@ -158,7 +162,12 @@ const AddToCartButton = ({ product }: { product: typeof import("@/types/product"
   };
 
   return (
-    <Button type="button" variant="secondary" onClick={handleAdd} disabled={product.stock === 0 || adding}>
+    <Button
+      type="button"
+      variant="secondary"
+      onClick={handleAdd}
+      disabled={product.stock === 0 || adding}
+    >
       {adding ? "Đã thêm" : "Thêm vào giỏ hàng"}
     </Button>
   );
