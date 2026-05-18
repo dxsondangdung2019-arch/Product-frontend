@@ -1,0 +1,25 @@
+services:
+  mockoon:
+    image: mockoon/cli:latest
+    command:
+      [
+        "--data",
+        "/data/mockoon-data.json",
+        "--port",
+        "3001",
+        "--hostname",
+        "0.0.0.0",
+      ]
+    ports:
+      - "3001:3001"
+    volumes:
+      - ./mockoon-data.json:/data/mockoon-data.json:ro
+
+  app:
+    build: .
+    environment:
+      API_TARGET: http://mockoon:3001
+    ports:
+      - "4173:4173"
+    depends_on:
+      - mockoon
